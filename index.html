@@ -81,6 +81,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:8px 6px;b
 .tf i{width:22px;height:22px;border-radius:50%;border:2px dashed #ffffff33}.tf i.a{background:var(--co);border:0}.tf i.b{background:var(--st);border:0}.tf i.c{background:var(--mi);border:0}
 .tf i.x{background:var(--co);border:0;opacity:.35;position:relative}.tf i.x::after{content:"×";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;opacity:1}
 .rows{display:grid;gap:4px}.rows span{display:flex;gap:4px;align-items:center}.rows i{width:16px;height:16px;border-radius:50%;background:var(--st)}.rows em{font-style:normal;margin-left:8px;color:var(--mi);font-weight:800}
+.pl{display:grid;gap:14px}@media(min-width:900px){.pl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.pmain{position:sticky;top:10px}}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn.sm{min-height:44px;padding:6px 16px;font-size:16px}
 .fb.how{background:#22345a}
 .sbw{background:#5a3a22;border-radius:18px;padding:14px;margin-top:10px}.sb{display:flex;justify-content:center;gap:10px;background:#3b2414;border-radius:12px;padding:10px}
@@ -320,16 +321,17 @@ function play(){const s=sess,q=s.list[s.i],room=rooms[s.r];
  const shown=s.inp?esc(s.inp.replace(/-/g,'−')):'?';
  app.innerHTML=`<div class="mhead"><button class="btn alt" data-go="home">← もどる</button><span class="t">${s.mode=='m'?room.n:'レベルチェック・へや '+(s.r+1)}</span><span>${s.mode=='m'?`${s.i+1} / ${s.list.length}`:''}</span></div>
  <div class="prog"><i style="width:${Math.round(pos/tot*100)}%"></i></div>
+<div class="pl"><div class="pmain">
  <div class="qbox">${me(s.flash?'hop':'')}<div><div class="bub" id="bub">${esc(s.say||'')}</div>${q.eq?`<p class="q">${q.q}</p><p class="q">${X} = <span class="ans">${shown}</span></p>`:`<p class="q">${q.q} = <span class="ans">${shown}</span></p>`}</div></div>
+ ${s.ans?fb(q):pad()}</div><div class="paux">
  <div class="tools">${!s.ans?`<button class="btn alt sm" id="howto">やりかた</button>${s.hint?'':'<button class="btn alt sm" id="hint">ヒント</button>'}`:''}<button class="btn alt sm" id="sbt">そろばん</button></div>
  <p class="hint">${room.h}${s.hint&&!s.ans?`<br>ヒント: ${q.steps[0]}`:''}</p>
- ${s.how&&!s.ans?howto(s.how):''}${sbOpen?soroban():''}
- ${s.ans?fb(q):pad()}`;s.flash=false}
+ ${s.how&&!s.ans?howto(s.how):''}${sbOpen?soroban():''}</div></div>`;s.flash=false}
 function howto(x){return`<div class="fb how"><h3>やりかた（おてほん）</h3><p class="q" style="font-size:28px">${x.eq?x.q+'　→　'+X+' = ?':x.q+' = ?'}</p><ol class="steps">${x.steps.map(t=>`<li>${t}</li>`).join('')}</ol><p>おなじ やりかたで、うえの もんだいを やってみよう！</p></div>`}
 let sbOpen=false,SB=[0,0,0,0];
 function soroban(){const lab=['千','百','十','一'],val=+SB.join('');return`<div class="sbw"><div class="sb">${SB.map((d,i)=>`<div class="rod"><button class="bd ${d>=5?'on':''}" data-sb="${i}:h" aria-label="5"></button><span class="beam"></span>
  ${[0,1,2,3].map(k=>`<button class="bd ${k<d%5?'on':''}" data-sb="${i}:${k}" aria-label="1"></button>`).join('')}<small>${lab[i]}</small></div>`).join('')}</div>
- <p class="sbv">そろばん: <b>${val}</b> <button class="btn alt sm" id="sb0">リセット</button></p><p class="hint">うえの たま＝5、したの たま＝1。たまを はりへ よせると かずに なるよ。</p></div>`}
+ <p class="sbv">そろばん: <b>${val}</b> <button class="btn alt sm" id="sb0">リセット</button> ${sess&&!sess.ans?'<button class="btn sm" id="sbuse">この かずを こたえに</button>':''}</p><p class="hint">うえの たま＝5、したの たま＝1。たまを はりへ よせると かずに なるよ。</p></div>`}
 function pad(){return`<div class="pad">${['7','8','9','⌫','4','5','6','/','1','2','3','.','-','0'].map(k=>`<button data-k="${k}">${k=='-'?'−':k}</button>`).join('')}<button class="ok" data-k="ok">こたえる</button></div>`}
 function fb(q){const s=sess;return`<div class="fb ${s.good?'good':'bad'}"><h3>${s.good?'せいかい！ ★':'おしい！ こたえは '+FR(q.ans)}</h3>
  ${s.tip?`<p>${s.tip}</p>`:''}${s.good?'':`<p>ていねいに やってみよう:</p><ol class="steps">${q.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.mode=='m'&&!q.retry?'<p>この もんだいは あとで もう いちど でるよ。</p>':''}`}
@@ -393,6 +395,7 @@ app.addEventListener('click',e=>{if(e.target.closest('.robo')&&!e.target.closest
  if(b.id=='sbt'){sbOpen=!sbOpen;sfx.tap();return play()}
  if(d.sb){const[i,k]=d.sb.split(':');const v=SB[i];if(k=='h')SB[i]=v>=5?v-5:v+5;else{const e=v%5,kk=+k;SB[i]=v-e+(kk<e?kk:kk+1)}sfx.tap();return play()}
  if(b.id=='sb0'){SB=[0,0,0,0];return play()}
+ if(b.id=='sbuse'){sess.inp=String(+SB.join(''));sfx.tap();return play()}
  if(b.id=='hint'){sess.hint=true;sess.say=line('hint');play();sfx.boing();return say(sess.say)}
  if(b.id=='next')return next();
  if(b.id=='begin'){st.name=document.getElementById('nm').value.trim()||'ロボ';save();return startTest()}
