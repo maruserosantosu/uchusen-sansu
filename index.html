@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>うちゅうせん さんすうミッション</title>
-<meta name="claude:search" content="A space-ship math game for kids, in Japanese. The player names an original little robot, takes a short placement test, then repairs ship rooms by solving arithmetic from times tables up to fractions, negative numbers and simple equations, following the Japanese school curriculum. Wrong answers show step-by-step explanations, stars unlock robot accessories, and a parent panel in Portuguese shows progress.">
+<title>宇宙の算数アドベンチャー</title>
+<meta name="apple-mobile-web-app-title" content="さんすうアドベンチャー">
+<meta name="claude:search" content="A space-ship math game for kids, in Japanese, titled 宇宙の算数アドベンチャー (Space Math Adventure). The player names an original little robot, takes a short placement test, then repairs ship rooms by solving arithmetic from times tables up to fractions, negative numbers and simple equations, following the Japanese school curriculum. Wrong answers show step-by-step explanations, stars unlock robot accessories, and a parent panel in Portuguese shows progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
 <style>
@@ -36,7 +37,7 @@ rt{font-size:.5em;color:var(--mute)}.var{font-style:italic;font-family:serif}
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;border-radius:24px;padding:18px;background:radial-gradient(circle at 85% 20%,#ff6b5a55 0 60px,transparent 61px),radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 70%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 90% 50%,#fff,transparent),radial-gradient(2px 2px at 10% 85%,#fff,transparent),linear-gradient(160deg,#2d1f5c,#140d29)}
-.scene .robo{width:100%;max-height:300px}
+.scene .robo{width:100%;max-height:300px}.gt{margin:0 0 6px;font-weight:800;font-size:20px;color:var(--st);letter-spacing:1px}
 .stars{font-size:28px;font-weight:800;color:var(--st);margin:4px 0}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .room{text-align:left;background:var(--pan);border-radius:18px;padding:14px;min-height:110px;display:grid;gap:2px;position:relative}
@@ -295,7 +296,7 @@ function go(v){if(view=='games'&&v!='games')stopG();view=v;sess=v=='play'?sess:n
 function draw(){({home,play,shop,dad,welcome,lock,games}[view]||home)()}
 
 function welcome(){app.innerHTML=`<section class="hero"><div class="scene"><div class="bub" id="bub"></div>${me()}</div><div>
- <h1>ほしの ふねが こわれた！</h1><p>いたずらロボ「ノイズ」が うちゅうせんの へやを こわしちゃった。さんすうの ちからで なおして、ふねを うごかそう！</p>
+ <p class="gt">${rb('宇宙','うちゅう')}の ${rb('算数','さんすう')}アドベンチャー</p><h1>ほしの ふねが こわれた！</h1><p>いたずらロボ「ノイズ」が うちゅうせんの へやを こわしちゃった。さんすうの ちからで なおして、ふねを うごかそう！</p>
  <p><b>なかまを えらぼう</b></p><div class="sw acc" id="kd">${kinds.map((k,i)=>`<button data-kind="${i}" class="${i==(st.kind||0)?'on':''}">${k}</button>`).join('')}</div>
  <label for="nm"><b>なまえ</b></label><br><input id="nm" class="name" maxlength="12" value="${esc(st.name)}" placeholder="なまえ">
  <div class="sw" id="cols">${colors.map((c,i)=>`<button aria-label="いろ ${i+1}" data-col="${i}" class="${i==st.color?'on':''}" style="background:${c}"></button>`).join('')}</div>
@@ -303,7 +304,7 @@ function welcome(){app.innerHTML=`<section class="hero"><div class="scene"><div 
 
 function home(){if(!st.tested)return welcome();
  app.innerHTML=`<section class="hero"><div class="scene"><div class="bub" id="bub">${esc(sayNext||'')}</div>${me()}</div><div><h1>${esc(st.name||'ロボ')}の うちゅうせん</h1>
- <p class="stars">★ ${st.stars}</p><p>なおした へや: ${Object.keys(st.cleared).length} / ${rooms.length}</p>
+ <p class="gt">${rb('宇宙','うちゅう')}の ${rb('算数','さんすう')}アドベンチャー</p><p class="stars">★ ${st.stars}</p><p>なおした へや: ${Object.keys(st.cleared).length} / ${rooms.length}</p>
  <button class="btn alt" data-go="shop">なかまを きがえる</button></div></section>
 ${breakCard()}
  <h2 style="margin-top:22px">へやを えらんで なおそう</h2><div class="rooms">${rooms.map((r,i)=>{const lock=i>st.unlocked,c=st.cleared[i];

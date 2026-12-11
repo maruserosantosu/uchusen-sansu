@@ -1,4 +1,4 @@
-# うちゅうせん さんすうミッション
+# 宇宙の算数アドベンチャー
 
 Jogo de matemática (sistema japonês) com soroban, explicações passo a passo e pausas para jogar.
 
